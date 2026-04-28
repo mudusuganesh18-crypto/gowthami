@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Short Film for Gowthami ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at center, #1a1a1a, #000000 70%);
+}
+
+/* blackout screen */
+#blackout{
+  position:fixed;
+  inset:0;
+  background:black;
+  opacity:0;
+  pointer-events:none;
+  transition:1.5s;
+  z-index:5;
+}
+
+/* card */
+.card{
+  position:relative;
+  z-index:2;
+  max-width:520px;
+  margin:auto;
+  top:50%;
+  transform:translateY(-50%);
+  padding:25px;
+  border-radius:18px;
+  text-align:center;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+h1{
+  color:#ffb6c1;
+  text-shadow:0 0 12px #ff4b5c;
+}
+
+p{color:#fff;opacity:0.8;font-size:14px;}
+
+button{
+  margin-top:15px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:#ff4b5c;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff4b5c;
+}
+
+#story{
+  margin-top:18px;
+  color:white;
+  min-height:170px;
+  white-space:pre-wrap;
+  font-size:15px;
+  line-height:1.6;
+}
+
+.glow{
+  animation:glow 1.2s infinite alternate;
+}
+@keyframes glow{
+  from{ text-shadow:0 0 5px white; }
+  to{ text-shadow:0 0 25px #ff4b5c; }
+}
+
+/* balloons */
+.balloon{
+  position:absolute;
+  bottom:-100px;
+  width:40px;
+  height:55px;
+  border-radius:50%;
+  animation:rise 6s ease-in forwards;
+}
+@keyframes rise{
+  to{ transform:translateY(-120vh); }
+}
+
+/* confetti */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:fall 4s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="blackout"></div>
+
+<div class="card">
+  <h1>A Short Film for Gowthami ❤️</h1>
+  <p>Tap once… and don’t smile 😌</p>
+
+  <button onclick="start()">Start Film</button>
+  <div id="story"></div>
+</div>
+
+<!-- optional music -->
+<audio id="bgm" src="https://cdn.pixabay.com/audio/2023/03/20/audio_4c9c3a1f52.mp3"></audio>
+
+<script>
+
+const scenes = [
+
+`SCENE 1 — A Quiet Beginning
+
+I don’t even remember when it started…
+but somehow, you became a familiar name in my world.`,
+
+`SCENE 2 — Small Moments
+
+It wasn’t anything big…
+just small talks, random fights, and stupid laughs.`,
+
+`SCENE 3 — Slowly Different
+
+But slowly…
+you started feeling different from everyone else.`,
+
+`SCENE 4 — Unnoticed Attachment
+
+I don’t think I noticed when it happened…
+but I started caring without realizing.`,
+
+`FINAL SCENE — ❤️
+
+And maybe this isn’t a big story…
+
+But to me,
+you are something I never want to lose.`
+];
+
+let i = 0;
+
+function sleep(ms){
+  return new Promise(r => setTimeout(r, ms));
+}
+
+function start(){
+  document.getElementById("bgm").play();
+  nextScene();
+}
+
+async function nextScene(){
+  let box = document.getElementById("story");
+
+  if(i < scenes.length){
+
+    box.innerText = "";
+    let text = scenes[i++];
+    
+    for(let char of text){
+      box.innerText += char;
+      let delay = 20;
+      if(char==="."||char==="…") delay=250;
+      if(char==="\n") delay=300;
+      await sleep(delay);
+    }
+
+    await sleep(3000);
+    nextScene();
+  }
+  else{
+    cinematicEnding();
+  }
+}
+
+/* CINEMATIC END */
+async function cinematicEnding(){
+
+  let blackout = document.getElementById("blackout");
+
+  blackout.style.opacity = "1";
+  await sleep(2000);
+
+  document.getElementById("story").innerText="";
+  await sleep(1200);
+
+  for(let i=0;i<10;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background=["#ff4b5c","#ff99aa","#ffffff"][Math.floor(Math.random()*3)];
+    document.body.appendChild(b);
+  }
+
+  await sleep(3000);
+
+  createConfetti();
+
+  let box = document.getElementById("story");
+  box.innerText="HAPPY BIRTHDAY GOWTHAMI ❤️";
+  box.classList.add("glow");
+
+  blackout.style.opacity = "0";
+}
+
+/* confetti */
+function createConfetti(){
+  for(let i=0;i<100;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#ff4b5c","#ffcc00","#00e5ff","#ffffff"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+</script>
+
+</body>
+</html>
